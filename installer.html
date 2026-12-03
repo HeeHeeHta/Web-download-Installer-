@@ -1658,9 +1658,209 @@
           50% { opacity: 0.85; transform: scale(1.3); }
         }
       }
+
+      /* New Year Countdown Seasonal Theme */
+      html.newyear {
+        background-color: #0a0f2e;
+        overscroll-behavior-y: none;
+      }
+
+      body:not(.newyear) .newyear-layer {
+        display: none !important;
+      }
+
+      body.newyear {
+        background-color: #0a0f2e !important;
+        background-image: none !important;
+        overscroll-behavior-y: none;
+      }
+
+      body.newyear .aurora-bg {
+        opacity: 0.15;
+      }
+
+      body.newyear .aurora-orb,
+      body.newyear .aurora-blob {
+        animation: none !important;
+      }
+
+      .newyear-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+        contain: strict;
+        transform: translateZ(0);
+        background:
+          radial-gradient(circle 600px at 50% 92%, rgba(245, 158, 11, 0.18), transparent 70%),
+          radial-gradient(circle 350px at 50% 98%, rgba(251, 146, 60, 0.22), transparent 60%),
+          linear-gradient(180deg, #0a0f2e 0%, #131a47 48%, #1e1545 100%);
+      }
+
+      .newyear-firework {
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        margin-left: -70px;
+        margin-top: -70px;
+        border-radius: 50%;
+        opacity: 0;
+        will-change: transform, opacity;
+        pointer-events: none;
+      }
+
+      .newyear-fw-a {
+        background-image:
+          radial-gradient(circle at 50% 50%, rgba(254, 240, 138, 0.9) 0%, rgba(251, 191, 36, 0.35) 5%, transparent 14%),
+          radial-gradient(circle at 50% 14%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 76% 24%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 86% 50%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 76% 76%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 50% 86%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 24% 76%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 14% 50%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 24% 24%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 63% 31%, rgba(254, 240, 138, 0.85) 0%, transparent 3.5%),
+          radial-gradient(circle at 69% 63%, rgba(56, 189, 248, 0.85) 0%, transparent 3.5%),
+          radial-gradient(circle at 37% 69%, rgba(244, 114, 182, 0.85) 0%, transparent 3.5%),
+          radial-gradient(circle at 31% 37%, rgba(167, 139, 250, 0.85) 0%, transparent 3.5%);
+      }
+
+      .newyear-fw-b {
+        background-image:
+          radial-gradient(circle at 50% 50%, rgba(244, 114, 182, 0.85) 0%, rgba(167, 139, 250, 0.3) 6%, transparent 15%),
+          radial-gradient(circle at 50% 12%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 77% 23%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 88% 50%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 77% 77%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 50% 88%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 23% 77%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 12% 50%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 23% 23%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 64% 33%, rgba(56, 189, 248, 0.85) 0%, transparent 3.5%),
+          radial-gradient(circle at 67% 64%, rgba(251, 191, 36, 0.85) 0%, transparent 3.5%),
+          radial-gradient(circle at 36% 67%, rgba(167, 139, 250, 0.85) 0%, transparent 3.5%),
+          radial-gradient(circle at 33% 36%, rgba(244, 114, 182, 0.85) 0%, transparent 3.5%);
+      }
+
+      .newyear-fw-c {
+        background-image:
+          radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.85) 0%, rgba(251, 191, 36, 0.3) 6%, transparent 15%),
+          radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 75% 25%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 85% 50%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 75% 75%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 25% 75%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 15% 50%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 25% 25%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
+          radial-gradient(circle at 62% 30%, rgba(251, 191, 36, 0.85) 0%, transparent 3.5%),
+          radial-gradient(circle at 70% 62%, rgba(244, 114, 182, 0.85) 0%, transparent 3.5%),
+          radial-gradient(circle at 38% 70%, rgba(56, 189, 248, 0.85) 0%, transparent 3.5%),
+          radial-gradient(circle at 30% 38%, rgba(167, 139, 250, 0.85) 0%, transparent 3.5%);
+      }
+
+      .newyear-star {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fef08a 0%, rgba(254, 240, 138, 0.45) 45%, transparent 72%);
+        opacity: 0.3;
+        pointer-events: none;
+      }
+
+      @media (max-width: 640px) {
+        .newyear-firework:nth-child(n+4) {
+          display: none !important;
+        }
+        .newyear-star:nth-child(even) {
+          display: none !important;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .newyear-fw-1 { animation: newyearBurst 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite 0s; }
+        .newyear-fw-2 { animation: newyearBurst 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite -1.1s; }
+        .newyear-fw-3 { animation: newyearBurst 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite -2.0s; }
+        .newyear-fw-4 { animation: newyearBurst 3.9s cubic-bezier(0.16, 1, 0.3, 1) infinite -0.6s; }
+        .newyear-fw-5 { animation: newyearBurst 3.5s cubic-bezier(0.16, 1, 0.3, 1) infinite -2.6s; }
+        .newyear-fw-6 { animation: newyearBurst 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite -1.6s; }
+
+        @keyframes newyearBurst {
+          0% {
+            transform: scale(0.12);
+            opacity: 0;
+          }
+          18% {
+            opacity: 0.9;
+          }
+          65% {
+            transform: scale(1);
+            opacity: 0.7;
+          }
+          100% {
+            transform: scale(1.22);
+            opacity: 0;
+          }
+        }
+
+        .newyear-star-1 { animation: newyearStarTwinkle 3.1s ease-in-out infinite -0.4s; }
+        .newyear-star-2 { animation: newyearStarTwinkle 4.3s ease-in-out infinite -1.5s; }
+        .newyear-star-3 { animation: newyearStarTwinkle 2.8s ease-in-out infinite -0.9s; }
+        .newyear-star-4 { animation: newyearStarTwinkle 4.9s ease-in-out infinite -2.2s; }
+
+        @keyframes newyearStarTwinkle {
+          0%, 100% { opacity: 0.2; }
+          50% { opacity: 0.85; }
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .newyear-firework,
+        .newyear-star {
+          animation: none !important;
+        }
+        .newyear-firework {
+          opacity: 0.35;
+          transform: scale(0.85);
+        }
+      }
     </style>
   </head>
   <body>
+    <!-- New Year Decorative Layer -->
+    <div class="newyear-layer" aria-hidden="true">
+      <div class="newyear-firework newyear-fw-a newyear-fw-1" style="left: 14%; top: 18%;"></div>
+      <div class="newyear-firework newyear-fw-b newyear-fw-2" style="left: 82%; top: 15%;"></div>
+      <div class="newyear-firework newyear-fw-c newyear-fw-3" style="left: 52%; top: 24%;"></div>
+      <div class="newyear-firework newyear-fw-a newyear-fw-4" style="left: 24%; top: 54%;"></div>
+      <div class="newyear-firework newyear-fw-b newyear-fw-5" style="left: 86%; top: 58%;"></div>
+      <div class="newyear-firework newyear-fw-c newyear-fw-6" style="left: 64%; top: 76%;"></div>
+      <div class="newyear-star newyear-star-1" style="left: 7%; top: 10%;"></div>
+      <div class="newyear-star newyear-star-2" style="left: 19%; top: 30%;"></div>
+      <div class="newyear-star newyear-star-3" style="left: 28%; top: 9%;"></div>
+      <div class="newyear-star newyear-star-4" style="left: 35%; top: 44%;"></div>
+      <div class="newyear-star newyear-star-1" style="left: 42%; top: 16%;"></div>
+      <div class="newyear-star newyear-star-2" style="left: 49%; top: 64%;"></div>
+      <div class="newyear-star newyear-star-3" style="left: 56%; top: 12%;"></div>
+      <div class="newyear-star newyear-star-4" style="left: 63%; top: 37%;"></div>
+      <div class="newyear-star newyear-star-1" style="left: 71%; top: 21%;"></div>
+      <div class="newyear-star newyear-star-2" style="left: 77%; top: 50%;"></div>
+      <div class="newyear-star newyear-star-3" style="left: 85%; top: 14%;"></div>
+      <div class="newyear-star newyear-star-4" style="left: 91%; top: 38%;"></div>
+      <div class="newyear-star newyear-star-1" style="left: 95%; top: 22%;"></div>
+      <div class="newyear-star newyear-star-2" style="left: 11%; top: 72%;"></div>
+      <div class="newyear-star newyear-star-3" style="left: 26%; top: 84%;"></div>
+      <div class="newyear-star newyear-star-4" style="left: 47%; top: 80%;"></div>
+      <div class="newyear-star newyear-star-1" style="left: 69%; top: 69%;"></div>
+      <div class="newyear-star newyear-star-2" style="left: 83%; top: 86%;"></div>
+      <div class="newyear-star newyear-star-3" style="left: 4%; top: 48%;"></div>
+      <div class="newyear-star newyear-star-4" style="left: 94%; top: 70%;"></div>
+    </div>
+    <script>if (new Date() <= new Date("2027-01-15T23:59:59+06:30")) { document.body.classList.add("newyear"); document.documentElement.classList.add("newyear"); }</script>
+
     <!-- Thadingyut Festival of Lights Decorative Layer -->
     <div class="thadingyut-layer" aria-hidden="true">
       <!-- Hanging Paper Lanterns Row -->
