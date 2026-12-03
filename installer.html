@@ -1700,66 +1700,115 @@
 
       .newyear-firework {
         position: absolute;
-        width: 140px;
-        height: 140px;
-        margin-left: -70px;
-        margin-top: -70px;
+        width: var(--fw-size, 160px);
+        height: var(--fw-size, 160px);
+        --fw-r: calc(var(--fw-size, 160px) * 0.42);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+
+      .newyear-fw-gold {
+        --fw-core: #FEF08A;
+        --fw-ring: rgba(251, 191, 36, 0.72);
+        --fw-spark-a: #FDE047;
+        --fw-spark-b: #F59E0B;
+      }
+
+      .newyear-fw-pink-violet {
+        --fw-core: #FBCFE8;
+        --fw-ring: rgba(244, 114, 182, 0.72);
+        --fw-spark-a: #F472B6;
+        --fw-spark-b: #A78BFA;
+      }
+
+      .newyear-fw-cyan-gold {
+        --fw-core: #BAE6FD;
+        --fw-ring: rgba(56, 189, 248, 0.72);
+        --fw-spark-a: #38BDF8;
+        --fw-spark-b: #FBBF24;
+      }
+
+      .newyear-fw-green-gold {
+        --fw-core: #BBF7D0;
+        --fw-ring: rgba(52, 211, 153, 0.72);
+        --fw-spark-a: #34D399;
+        --fw-spark-b: #FDE047;
+      }
+
+      .newyear-fw-red-gold {
+        --fw-core: #FECACA;
+        --fw-ring: rgba(248, 113, 113, 0.75);
+        --fw-spark-a: #FB7185;
+        --fw-spark-b: #FBBF24;
+      }
+
+      .newyear-fw-blue {
+        --fw-core: #DBEAFE;
+        --fw-ring: rgba(96, 165, 250, 0.75);
+        --fw-spark-a: #60A5FA;
+        --fw-spark-b: #38BDF8;
+      }
+
+      .newyear-fw-1 { --fw-size: 180px; --fw-dur: 3.4s; --fw-delay: 0s; }
+      .newyear-fw-2 { --fw-size: 160px; --fw-dur: 3.8s; --fw-delay: -1.1s; }
+      .newyear-fw-3 { --fw-size: 200px; --fw-dur: 3.2s; --fw-delay: -2.0s; }
+      .newyear-fw-4 { --fw-size: 140px; --fw-dur: 3.9s; --fw-delay: -0.6s; }
+      .newyear-fw-5 { --fw-size: 170px; --fw-dur: 3.5s; --fw-delay: -2.6s; }
+      .newyear-fw-6 { --fw-size: 130px; --fw-dur: 3.6s; --fw-delay: -1.6s; }
+      .newyear-fw-7 { --fw-size: 120px; --fw-dur: 4.0s; --fw-delay: -2.9s; }
+
+      .newyear-firework::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 22px;
+        height: 22px;
+        margin-left: -11px;
+        margin-top: -11px;
         border-radius: 50%;
+        background: radial-gradient(circle, #FFFFFF 0%, var(--fw-core, #FEF08A) 45%, transparent 72%);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+
+      .newyear-firework::after {
+        content: "";
+        position: absolute;
+        inset: 15%;
+        border: 2px solid var(--fw-ring, rgba(251, 191, 36, 0.72));
+        border-radius: 50%;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+
+      .newyear-fw-spark {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 6px;
+        height: 6px;
+        margin-left: -3px;
+        margin-top: -3px;
+        border-radius: 50%;
+        background: var(--fw-spark-a, #FDE047);
         opacity: 0;
         will-change: transform, opacity;
         pointer-events: none;
       }
 
-      .newyear-fw-a {
-        background-image:
-          radial-gradient(circle at 50% 50%, rgba(254, 240, 138, 0.9) 0%, rgba(251, 191, 36, 0.35) 5%, transparent 14%),
-          radial-gradient(circle at 50% 14%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 76% 24%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 86% 50%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 76% 76%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 50% 86%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 24% 76%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 14% 50%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 24% 24%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 63% 31%, rgba(254, 240, 138, 0.85) 0%, transparent 3.5%),
-          radial-gradient(circle at 69% 63%, rgba(56, 189, 248, 0.85) 0%, transparent 3.5%),
-          radial-gradient(circle at 37% 69%, rgba(244, 114, 182, 0.85) 0%, transparent 3.5%),
-          radial-gradient(circle at 31% 37%, rgba(167, 139, 250, 0.85) 0%, transparent 3.5%);
+      .newyear-fw-spark:nth-child(even) {
+        background: var(--fw-spark-b, #F59E0B);
       }
 
-      .newyear-fw-b {
-        background-image:
-          radial-gradient(circle at 50% 50%, rgba(244, 114, 182, 0.85) 0%, rgba(167, 139, 250, 0.3) 6%, transparent 15%),
-          radial-gradient(circle at 50% 12%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 77% 23%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 88% 50%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 77% 77%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 50% 88%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 23% 77%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 12% 50%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 23% 23%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 64% 33%, rgba(56, 189, 248, 0.85) 0%, transparent 3.5%),
-          radial-gradient(circle at 67% 64%, rgba(251, 191, 36, 0.85) 0%, transparent 3.5%),
-          radial-gradient(circle at 36% 67%, rgba(167, 139, 250, 0.85) 0%, transparent 3.5%),
-          radial-gradient(circle at 33% 36%, rgba(244, 114, 182, 0.85) 0%, transparent 3.5%);
-      }
-
-      .newyear-fw-c {
-        background-image:
-          radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.85) 0%, rgba(251, 191, 36, 0.3) 6%, transparent 15%),
-          radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 75% 25%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 85% 50%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 75% 75%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 25% 75%, rgba(244, 114, 182, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 15% 50%, rgba(251, 191, 36, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 25% 25%, rgba(167, 139, 250, 0.95) 0%, transparent 4.5%),
-          radial-gradient(circle at 62% 30%, rgba(251, 191, 36, 0.85) 0%, transparent 3.5%),
-          radial-gradient(circle at 70% 62%, rgba(244, 114, 182, 0.85) 0%, transparent 3.5%),
-          radial-gradient(circle at 38% 70%, rgba(56, 189, 248, 0.85) 0%, transparent 3.5%),
-          radial-gradient(circle at 30% 38%, rgba(167, 139, 250, 0.85) 0%, transparent 3.5%);
-      }
+      .newyear-fw-spark:nth-child(1) { --ux: 1; --uy: 0; }
+      .newyear-fw-spark:nth-child(2) { --ux: 0.707; --uy: 0.707; }
+      .newyear-fw-spark:nth-child(3) { --ux: 0; --uy: 1; }
+      .newyear-fw-spark:nth-child(4) { --ux: -0.707; --uy: 0.707; }
+      .newyear-fw-spark:nth-child(5) { --ux: -1; --uy: 0; }
+      .newyear-fw-spark:nth-child(6) { --ux: -0.707; --uy: -0.707; }
+      .newyear-fw-spark:nth-child(7) { --ux: 0; --uy: -1; }
+      .newyear-fw-spark:nth-child(8) { --ux: 0.707; --uy: -0.707; }
 
       .newyear-star {
         position: absolute;
@@ -1781,27 +1830,70 @@
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        .newyear-fw-1 { animation: newyearBurst 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite 0s; }
-        .newyear-fw-2 { animation: newyearBurst 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite -1.1s; }
-        .newyear-fw-3 { animation: newyearBurst 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite -2.0s; }
-        .newyear-fw-4 { animation: newyearBurst 3.9s cubic-bezier(0.16, 1, 0.3, 1) infinite -0.6s; }
-        .newyear-fw-5 { animation: newyearBurst 3.5s cubic-bezier(0.16, 1, 0.3, 1) infinite -2.6s; }
-        .newyear-fw-6 { animation: newyearBurst 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite -1.6s; }
+        .newyear-firework::before {
+          animation: newyearCoreFlash var(--fw-dur, 3.5s) cubic-bezier(0.16, 1, 0.3, 1) infinite var(--fw-delay, 0s);
+        }
 
-        @keyframes newyearBurst {
+        .newyear-firework::after {
+          animation: newyearRingExpand var(--fw-dur, 3.5s) cubic-bezier(0.16, 1, 0.3, 1) infinite var(--fw-delay, 0s);
+        }
+
+        .newyear-fw-spark {
+          animation: newyearSparkFly var(--fw-dur, 3.5s) cubic-bezier(0.16, 1, 0.3, 1) infinite var(--fw-delay, 0s);
+        }
+
+        @keyframes newyearCoreFlash {
           0% {
-            transform: scale(0.12);
+            transform: scale(0);
             opacity: 0;
           }
+          5% {
+            transform: scale(1);
+            opacity: 1;
+          }
           18% {
+            transform: scale(0.7);
+            opacity: 0.45;
+          }
+          28%, 100% {
+            transform: scale(0.25);
+            opacity: 0;
+          }
+        }
+
+        @keyframes newyearRingExpand {
+          0% {
+            transform: scale(0.2);
+            opacity: 0;
+          }
+          8% {
+            opacity: 0.85;
+          }
+          42% {
+            transform: scale(1.1);
+            opacity: 0.3;
+          }
+          65%, 100% {
+            transform: scale(1.4);
+            opacity: 0;
+          }
+        }
+
+        @keyframes newyearSparkFly {
+          0% {
+            transform: translate(0px, 0px) scale(0.3);
+            opacity: 0;
+          }
+          10% {
+            transform: translate(calc(var(--ux) * var(--fw-r) * 0.4), calc(var(--uy) * var(--fw-r) * 0.4)) scale(1.1);
+            opacity: 1;
+          }
+          48% {
+            transform: translate(calc(var(--ux) * var(--fw-r)), calc(var(--uy) * var(--fw-r) + 6px)) scale(0.95);
             opacity: 0.9;
           }
-          65% {
-            transform: scale(1);
-            opacity: 0.7;
-          }
-          100% {
-            transform: scale(1.22);
+          85%, 100% {
+            transform: translate(calc(var(--ux) * var(--fw-r) * 1.08), calc(var(--uy) * var(--fw-r) * 1.08 + 26px)) scale(0.25);
             opacity: 0;
           }
         }
@@ -1818,13 +1910,19 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .newyear-firework,
+        .newyear-firework::before,
+        .newyear-firework::after,
+        .newyear-fw-spark,
         .newyear-star {
           animation: none !important;
         }
-        .newyear-firework {
-          opacity: 0.35;
-          transform: scale(0.85);
+        .newyear-firework::after {
+          opacity: 0.3;
+          transform: scale(0.95);
+        }
+        .newyear-fw-spark {
+          opacity: 0.4;
+          transform: translate(calc(var(--ux) * var(--fw-r) * 0.75), calc(var(--uy) * var(--fw-r) * 0.75)) scale(0.8);
         }
       }
     </style>
@@ -1832,12 +1930,27 @@
   <body>
     <!-- New Year Decorative Layer -->
     <div class="newyear-layer" aria-hidden="true">
-      <div class="newyear-firework newyear-fw-a newyear-fw-1" style="left: 14%; top: 18%;"></div>
-      <div class="newyear-firework newyear-fw-b newyear-fw-2" style="left: 82%; top: 15%;"></div>
-      <div class="newyear-firework newyear-fw-c newyear-fw-3" style="left: 52%; top: 24%;"></div>
-      <div class="newyear-firework newyear-fw-a newyear-fw-4" style="left: 24%; top: 54%;"></div>
-      <div class="newyear-firework newyear-fw-b newyear-fw-5" style="left: 86%; top: 58%;"></div>
-      <div class="newyear-firework newyear-fw-c newyear-fw-6" style="left: 64%; top: 76%;"></div>
+      <div class="newyear-firework newyear-fw-gold newyear-fw-1" style="left: 14%; top: 18%;">
+        <span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span>
+      </div>
+      <div class="newyear-firework newyear-fw-pink-violet newyear-fw-2" style="left: 82%; top: 15%;">
+        <span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span>
+      </div>
+      <div class="newyear-firework newyear-fw-cyan-gold newyear-fw-3" style="left: 50%; top: 23%;">
+        <span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span>
+      </div>
+      <div class="newyear-firework newyear-fw-green-gold newyear-fw-4" style="left: 22%; top: 54%;">
+        <span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span>
+      </div>
+      <div class="newyear-firework newyear-fw-red-gold newyear-fw-5" style="left: 86%; top: 56%;">
+        <span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span>
+      </div>
+      <div class="newyear-firework newyear-fw-blue newyear-fw-6" style="left: 65%; top: 76%;">
+        <span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span>
+      </div>
+      <div class="newyear-firework newyear-fw-gold newyear-fw-7" style="left: 36%; top: 78%;">
+        <span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span><span class="newyear-fw-spark"></span>
+      </div>
       <div class="newyear-star newyear-star-1" style="left: 7%; top: 10%;"></div>
       <div class="newyear-star newyear-star-2" style="left: 19%; top: 30%;"></div>
       <div class="newyear-star newyear-star-3" style="left: 28%; top: 9%;"></div>
